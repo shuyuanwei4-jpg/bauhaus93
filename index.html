@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Jiaozi, in the words of cooks around the world." />
+    <title>JIAOZI / 饺子</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./assets/matter.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main id="scene" aria-label="饺子食谱评论">
+      <img id="pan-image" src="./assets/wok.png" alt="" aria-hidden="true" draggable="false" />
+      <button id="pan-trigger" type="button" aria-label="颠锅"></button>
+      <div id="falling-text"></div>
+      <div id="pan-white-text" aria-hidden="true"></div>
+    </main>
+    <template id="quote-library"><article class="voice voice--feature" data-language="en" data-theme="first">
+            <a class="voice-link" href="https://omnivorescookbook.com/pork-dumplings/comment-page-4/#comment-251044" target="_blank" rel="noopener noreferrer" aria-label="打开 Donna 在 Omnivore's Cookbook 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>Donna</span><span>Omnivore’s Cookbook</span></div>
+              <p class="quote-text" lang="en">“These were absolutely delicious! It was my first time making any dumplings and my first time eating a dumpling besides the wonton in wonton soup…”</p>
+              <p class="quote-translation" lang="zh-CN">“真的太好吃了！这是我第一次做饺子，也是除了馄饨汤里的馄饨之外，第一次吃到饺子……”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--narrow" data-language="en" data-theme="tweak">
+            <a class="voice-link" href="https://omnivorescookbook.com/pork-dumplings/comment-page-3/#comment-238715" target="_blank" rel="noopener noreferrer" aria-label="打开 christie c 在 Omnivore's Cookbook 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>christie c</span><span>Omnivore’s Cookbook</span></div>
+              <p class="quote-text" lang="en">“This recipe is great! I substitute mushrooms instead of shrimp and it comes out delicious.”</p>
+              <p class="quote-translation" lang="zh-CN">“这个食谱很棒！我用蘑菇代替虾，做出来一样好吃。”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--wide" data-language="en" data-theme="repeat">
+            <a class="voice-link" href="https://omnivorescookbook.com/pork-dumplings/comment-page-3/#comment-223519" target="_blank" rel="noopener noreferrer" aria-label="打开 Lori 在 Omnivore's Cookbook 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>Lori</span><span>Omnivore’s Cookbook</span></div>
+              <p class="quote-text" lang="en">“We have tried a few different dumpling recipes over the years and never found one that was to our liking. We made these today and the dumplings were quickly gobbled up.”</p>
+              <p class="quote-translation" lang="zh-CN">“这些年试过好几个饺子食谱，都没找到合口味的。这次做完很快就被吃光了。”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--small" data-language="en" data-theme="first">
+            <a class="voice-link" href="https://omnivorescookbook.com/pork-dumplings/comment-page-3/#comment-221824" target="_blank" rel="noopener noreferrer" aria-label="打开 Inga Shvartsman 在 Omnivore's Cookbook 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>Inga Shvartsman</span><span>Omnivore’s Cookbook</span></div>
+              <p class="quote-text" lang="en">“It was very good and full of flavor. I boiled them and made the dough from your recipe. Everything turned out just perfect.”</p>
+              <p class="quote-translation" lang="zh-CN">“味道很好，很足。我用食谱里的方法和面、煮饺子，一切都刚刚好。”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--wide voice--accent" data-language="en" data-theme="tweak">
+            <a class="voice-link" href="https://omnivorescookbook.com/pork-and-chive-dumplings/comment-page-1/#comment-229123" target="_blank" rel="noopener noreferrer" aria-label="打开 Peggy Chen 在 Omnivore's Cookbook 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>Peggy Chen</span><span>Omnivore’s Cookbook</span></div>
+              <p class="quote-text" lang="en">“I loved this recipe! I’ve made it twice this week now. I used half ground pork, half chopped shrimp… and it was still good!”</p>
+              <p class="quote-translation" lang="zh-CN">“我很喜欢这个食谱！这周已经做了两次。我用一半猪肉馅、一半切碎的虾……还是很好吃！”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--narrow" data-language="en" data-theme="table">
+            <a class="voice-link" href="https://omnivorescookbook.com/pork-and-chive-dumplings/comment-page-1/#comment-223733" target="_blank" rel="noopener noreferrer" aria-label="打开 A 在 Omnivore's Cookbook 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>A</span><span>Omnivore’s Cookbook</span></div>
+              <p class="quote-text" lang="en">“I made these for Chinese New Year as a departure from my family’s traditional recipe… and they were AMAAAZING. Everyone loved them!”</p>
+              <p class="quote-translation" lang="zh-CN">“春节时我没有照家里的老食谱做，而是试了这个……惊艳极了，全家人都喜欢！”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--small" data-language="en" data-theme="table">
+            <a class="voice-link" href="https://thewoksoflife.com/chinese-beef-dumplings/#comment-514231" target="_blank" rel="noopener noreferrer" aria-label="打开 Jennifer 在 The Woks of Life 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>Jennifer</span><span>The Woks of Life</span></div>
+              <p class="quote-text" lang="en">“Just made these for CNY, used premade wrappers and OMG, they were amazing!”</p>
+              <p class="quote-translation" lang="zh-CN">“刚为春节做了这款，用了现成的饺子皮，天哪，太惊艳了！”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--feature voice--accent" data-language="en" data-theme="repeat">
+            <a class="voice-link" href="https://thewoksoflife.com/chinese-beef-dumplings/#comment-528382" target="_blank" rel="noopener noreferrer" aria-label="打开 Richard Mears 在 The Woks of Life 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>Richard Mears</span><span>The Woks of Life</span></div>
+              <p class="quote-text" lang="en">“Tastes just like the dumplings I paid 12 dollars for at the Chinese take out last night. Another hit…”</p>
+              <p class="quote-translation" lang="zh-CN">“味道就像昨晚在中餐外卖店花 12 美元买的饺子。又一个成功的食谱……”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--wide" data-language="en" data-theme="repeat">
+            <a class="voice-link" href="https://thewoksoflife.com/chinese-beef-dumplings/#comment-519284" target="_blank" rel="noopener noreferrer" aria-label="打开 Diane 在 The Woks of Life 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>Diane</span><span>The Woks of Life</span></div>
+              <p class="quote-text" lang="en">“These cuties tastes 1000% better than store bought ones… This is my one and only go-to dumpling recipe from now on.”</p>
+              <p class="quote-translation" lang="zh-CN">“这些小可爱比买来的好吃 1000%……从今以后，这就是我唯一会用的饺子食谱。”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--small" data-language="en" data-theme="table">
+            <a class="voice-link" href="https://thewoksoflife.com/pork-dill-dumplings/#comment-539202" target="_blank" rel="noopener noreferrer" aria-label="打开 Jane 在 The Woks of Life 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>Jane</span><span>The Woks of Life</span></div>
+              <p class="quote-text" lang="en">“Both my Mother and I are in raptures with this recipe… we are Ukrainian… and we love the dill flavour.”</p>
+              <p class="quote-translation" lang="zh-CN">“我和妈妈都爱上了这个食谱……我们是乌克兰人……而且很喜欢莳萝的味道。”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--wide voice--cool" data-language="en" data-theme="tweak">
+            <a class="voice-link" href="https://thewoksoflife.com/chinese-beef-dumplings/#comment-511641" target="_blank" rel="noopener noreferrer" aria-label="打开 jdt 在 The Woks of Life 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--en">EN</span><span>jdt</span><span>The Woks of Life</span></div>
+              <p class="quote-text" lang="en">“These were nice but the seasonings were a bit too subtle for me so I doubled them and then really loved the flavour…”</p>
+              <p class="quote-translation" lang="zh-CN">“味道不错，但调味对我来说有点淡。我把调料加倍后，就真的很喜欢这个味道了……”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--small" data-language="de" data-theme="first">
+            <a class="voice-link" href="https://www.eat-this.org/gedaempfte-vegane-dumplings/comment-page-2/#comment-51380" target="_blank" rel="noopener noreferrer" aria-label="打开 Ann-Christin 在 Eat This 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--de">DE</span><span>Ann-Christin</span><span>Eat This</span></div>
+              <p class="quote-text" lang="de">“Ich hätte nicht gedacht, dass man Dumplings so gut zu Hause machen kann. Sie haben super super gut geschmeckt.”</p>
+              <p class="quote-translation" lang="zh-CN">“没想到在家也能把 Dumplings 做得这么好吃，味道真的特别特别棒。”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--narrow voice--accent" data-language="de" data-theme="table">
+            <a class="voice-link" href="https://www.eat-this.org/gedaempfte-vegane-dumplings/comment-page-2/#comment-40723" target="_blank" rel="noopener noreferrer" aria-label="打开 Miriam 在 Eat This 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--de">DE</span><span>Miriam</span><span>Eat This</span></div>
+              <p class="quote-text" lang="de">“Die Dumplings waren mega lecker! Hat meiner ganzen Familie geschmeckt.”</p>
+              <p class="quote-translation" lang="zh-CN">“Dumplings 超级好吃！我全家都喜欢。”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--wide" data-language="de" data-theme="tweak">
+            <a class="voice-link" href="https://www.eat-this.org/gedaempfte-vegane-dumplings/comment-page-2/#comment-61032" target="_blank" rel="noopener noreferrer" aria-label="打开 Laura 在 Eat This 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--de">DE</span><span>Laura</span><span>Eat This</span></div>
+              <p class="quote-text" lang="de">“L E C K E R! … Wir sind überhaupt nicht mit der Füllung ausgekommen und mussten welche nachmachen … die ‚Teigkämme‘ [waren] zu groß.”</p>
+              <p class="quote-translation" lang="zh-CN">“好吃！……馅料完全不够，还得再做一份……吃的时候还发现，捏出来的面褶太大了。”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+<article class="voice voice--narrow voice--cool" data-language="de" data-theme="tweak">
+            <a class="voice-link" href="https://www.eat-this.org/gedaempfte-vegane-dumplings/comment-page-2/#comment-62757" target="_blank" rel="noopener noreferrer" aria-label="打开 Viktoria 在 Eat This 的原评论">
+              <div class="voice-meta"><span class="language-tag language-tag--de">DE</span><span>Viktoria</span><span>Eat This</span></div>
+              <p class="quote-text" lang="de">“Ich hab mich gestern an dem Dumplings probiert und sie schmecken super lecker! Ich musste jedoch eindeutig mehr Wasser dazugeben…”</p>
+              <p class="quote-translation" lang="zh-CN">“昨天试着做了 Dumplings，味道特别棒！不过面团里确实得多加些水……”</p>
+              <span class="voice-mark" aria-hidden="true">↗</span>
+            </a>
+          </article>
+    </template>
+  </body>
+</html>
+
+

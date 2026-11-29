@@ -1,0 +1,243 @@
+@font-face {
+  font-family: "Bauhaus 93";
+  src: url("./assets/Bauhaus93.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi";
+  src: url("./assets/AlibabaPuHuiTi-3-45-Light.otf") format("opentype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alimama FangYuanTi";
+  src:
+    local("Alimama FangYuanTi VF"),
+    local("阿里妈妈方圆体 VF"),
+    url("./assets/AlimamaFangYuanTiVF-Thin.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --electric: #FFF600;
+  --neon: #32F95A;
+  --blue: #00B6F9;
+  --magenta: #FF00EA;
+  --dark-gray: #4C4C4C;
+  --light-gray: #D9D9D9;
+  --white: #FFFFFF;
+  --black: #000000;
+  --latin: "Bauhaus 93", "Arial Black", sans-serif;
+  --cjk: "Alimama FangYuanTi", "Microsoft YaHei", sans-serif;
+  --han: "Alibaba PuHuiTi", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--white);
+}
+
+body {
+  color: var(--black);
+  font-family: var(--latin);
+  -webkit-font-smoothing: antialiased;
+}
+
+[lang="zh-CN"],
+[lang="de"],
+[lang="ja"] {
+  font-family: var(--cjk);
+}
+
+[lang="zh-CN"] {
+  font-family: var(--han);
+}
+
+[lang="en"] {
+  font-family: var(--latin);
+}
+
+#scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--white);
+}
+
+#pan-image {
+  position: absolute;
+  z-index: 1;
+  top: 32vh;
+  left: 50%;
+  display: block;
+  width: 115vw;
+  height: 90vh;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transform-origin: 94% 14%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#pan-trigger {
+  position: absolute;
+  top: 52vh;
+  left: 86vw;
+  z-index: 3;
+  display: block;
+  width: 33vw;
+  height: 5vw;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  transform: translate(-50%, -50%) rotate(-31deg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#pan-trigger:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -8px;
+}
+
+#falling-text,
+#pan-white-text {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#falling-text {
+  z-index: 4;
+}
+
+#pan-white-text {
+  z-index: 5;
+  clip-path: ellipse(46vw 19vh at 44.25vw 82.4vh);
+  transform-origin: 100vw 44.5vh;
+}
+
+.falling-line,
+.white-line {
+  position: absolute;
+  display: block;
+  width: max-content;
+  color: var(--black);
+  font-family: var(--latin);
+  font-weight: 400;
+  white-space: pre;
+  text-decoration: none;
+  transform-origin: center;
+  will-change: left, top, transform;
+}
+
+.falling-line {
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.falling-line:focus-visible {
+  outline: 2px solid var(--electric);
+  outline-offset: 2px;
+}
+
+.falling-line__text {
+  display: inline-block;
+  width: max-content;
+  max-width: none;
+  font-family: var(--latin);
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.18;
+  white-space: pre;
+}
+
+.falling-line__text[lang="zh-CN"] {
+  font-family: var(--han);
+}
+
+.falling-line__text[lang="de"],
+.falling-line__text[lang="ja"] {
+  font-family: var(--cjk);
+}
+
+.falling-line__text--translation {
+  color: var(--dark-gray);
+  font-size: clamp(13px, 1.18vw, 17px);
+  line-height: 1.34;
+}
+
+.white-line {
+  color: var(--white);
+  pointer-events: none;
+}
+
+.white-line .falling-line__text,
+.white-line .falling-line__text--translation {
+  color: var(--white);
+}
+
+::selection {
+  color: var(--black);
+  background: var(--electric);
+}
+
+@media (max-width: 640px) {
+  #pan-image {
+    top: 42vh;
+    width: 180vw;
+    height: 75vh;
+  }
+
+  #pan-white-text {
+    clip-path: ellipse(72vw 15.75vh at 41vw 84vh);
+    transform-origin: 129vw 52.5vh;
+  }
+
+  #pan-trigger {
+    top: 59vh;
+    left: 93vw;
+    width: 46vw;
+    height: 6vw;
+    transform: translate(-50%, -50%) rotate(-48deg);
+  }
+
+  .falling-line__text {
+    font-size: clamp(18px, 5vw, 24px);
+    line-height: 1.18;
+  }
+
+  .falling-line__text--translation {
+    font-size: 12px;
+    line-height: 1.34;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-line,
+  .white-line {
+    will-change: auto;
+  }
+}
