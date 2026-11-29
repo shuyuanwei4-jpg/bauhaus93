@@ -28,7 +28,16 @@ let lastFrameTime = 0;
 let audioContext;
 let guzhengWave;
 let nextGuzhengNote = 0;
-const guzhengNotes = [293.66, 440, 493.88, 587.33, 659.25, 587.33, 493.88, 440];
+let nextStackTop = Infinity;
+let queuedQuotes = 0;
+let waitingForPan = false;
+let panClearedStack = false;
+const guzhengNotes = [
+  293.66, 440, 523.25, 440, 587.33, 523.25, 440, 392,
+  349.23, 392, 440, 523.25, 440, 392, 349.23, 293.66,
+  392, 440, 523.25, 587.33, 523.25, 440, 392, 349.23,
+  293.66, 349.23, 392, 440, 392, 349.23, 293.66, 293.66,
+];
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
@@ -93,7 +102,7 @@ function makeRows(text, language, translation, maxWidth) {
   }));
 }
 
-function makeQuoteLayout(quote) {
+function makeQuoteLayout(quote, stackBottom = null) {
   const maxWidth = Math.min(window.innerWidth * (window.innerWidth < 640 ? 0.86 : 0.72), 980);
   const sourceRows = makeRows(quote.sourceText, quote.language, false, maxWidth);
   const translationRows = makeRows(quote.translation, "zh-CN", true, maxWidth);
@@ -105,10 +114,13 @@ function makeQuoteLayout(quote) {
     const gap = index === sourceRows.length ? translationGap : index ? lineGap : 0;
     return height + row.height + gap;
   }, 0);
-  let y = window.innerHeight * 0.79 - blockHeight / 2;
+  let y = stackBottom === null
+    ? window.innerHeight * 0.79 - blockHeight / 2
+    : stackBottom - blockHeight;
+  const top = y;
   const left = (window.innerWidth - blockWidth) / 2;
 
-  return rows.map((row, index) => {
+  const positionedRows = rows.map((row, index) => {
     if (index === sourceRows.length) y += translationGap;
     else if (index) y += lineGap;
 
@@ -120,6 +132,8 @@ function makeQuoteLayout(quote) {
     y += row.height;
     return positionedRow;
   });
+
+  return { rows: positionedRows, top, blockHeight };
 }
 
 function makeLineLink(row, quote) {
@@ -254,9 +268,22 @@ function tossWord(item) {
 }
 
 function makeQuoteFall() {
+  if (waitingForPan) {
+    queuedQuotes += 1;
+    return;
+  }
+
   const quote = quotes[nextQuote];
+  const layout = makeQuoteLayout(quote, Number.isFinite(nextStackTop) ? nextStackTop : null);
+  if (layout.top < 12) {
+    waitingForPan = true;
+    queuedQuotes += 1;
+    return;
+  }
+
   nextQuote = (nextQuote + 1) % quotes.length;
-  const rows = makeQuoteLayout(quote);
+  const rows = layout.rows;
+  nextStackTop = layout.top - Math.max(18, window.innerHeight * 0.022);
   const travelPixels = Math.max(window.innerHeight * 1.5, 900);
 
   for (const row of rows) {
@@ -270,7 +297,7 @@ function setPanWalls() {
   const width = window.innerWidth;
   const height = window.innerHeight;
   const wallOptions = { isStatic: true, friction: 0.72, restitution: 0.38 };
-  const floor = Bodies.rectangle(width * 0.46, height + 14, width * 0.92, 28, wallOptions);
+  const floor = Bodies.rectangle(width * 0.46, height + 14, width * 0.76, 28, wallOptions);
   const leftRim = Bodies.rectangle(width * 0.105, height * 0.9, width * 0.3, 24, {
     ...wallOptions,
     angle: 0.85,
@@ -399,19 +426,33 @@ function shakePan() {
 function tossContents() {
   if (!panWalls.length) setPanWalls();
 
-  for (const item of [...fallingItems].filter((candidate) => candidate.landed)) {
+  for (const item of [...fallingItems]) {
     if (item.type === "line") {
       scatterLine(item);
-    } else {
+    } else if (item.landed) {
       tossWord(item);
     }
   }
+
+  panClearedStack = true;
 }
 
 function tossPan() {
   playPanSound();
   shakePan();
-  window.setTimeout(tossContents, 280);
+  tossContents();
+  releaseQueuedQuotes();
+}
+
+function releaseQueuedQuotes() {
+  if (!panClearedStack || fallingItems.some((item) => item.type === "line")) return;
+
+  nextStackTop = Infinity;
+  waitingForPan = false;
+  panClearedStack = false;
+  const count = queuedQuotes;
+  queuedQuotes = 0;
+  for (let index = 0; index < count; index += 1) makeQuoteFall();
 }
 
 function bounceLine(item) {
@@ -475,6 +516,8 @@ function animate(timestamp) {
     item.whiteLine.style.top = item.anchor.style.top;
     item.whiteLine.style.transform = item.anchor.style.transform;
   }
+
+  releaseQueuedQuotes();
 
   requestAnimationFrame(animate);
 }

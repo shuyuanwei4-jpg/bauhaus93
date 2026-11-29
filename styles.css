@@ -82,9 +82,19 @@ body {
   background: var(--white);
 }
 
+#grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 #pan-image {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 32vh;
   left: 50%;
   display: block;
@@ -103,7 +113,7 @@ body {
   position: absolute;
   top: 52vh;
   left: 86vw;
-  z-index: 3;
+  z-index: 4;
   display: block;
   width: 33vw;
   height: 5vw;
@@ -131,12 +141,12 @@ body {
 }
 
 #falling-text {
-  z-index: 4;
+  z-index: 5;
 }
 
 #pan-white-text {
-  z-index: 5;
-  clip-path: ellipse(46vw 19vh at 44.25vw 82.4vh);
+  z-index: 6;
+  clip-path: ellipse(48vw 21vh at 44.25vw 81.1vh);
   transform-origin: 100vw 44.5vh;
 }
 
@@ -212,7 +222,7 @@ body {
   }
 
   #pan-white-text {
-    clip-path: ellipse(72vw 15.75vh at 41vw 84vh);
+    clip-path: ellipse(76vw 18vh at 41vw 82.8vh);
     transform-origin: 129vw 52.5vh;
   }
 

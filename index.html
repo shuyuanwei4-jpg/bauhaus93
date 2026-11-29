@@ -8,11 +8,13 @@
     <title>JIAOZI / 饺子</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./background.js" defer></script>
     <script src="./assets/matter.min.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
     <main id="scene" aria-label="饺子食谱评论">
+      <canvas id="grid" aria-hidden="true"></canvas>
       <img id="pan-image" src="./assets/wok.png" alt="" aria-hidden="true" draggable="false" />
       <button id="pan-trigger" type="button" aria-label="颠锅"></button>
       <div id="falling-text"></div>
